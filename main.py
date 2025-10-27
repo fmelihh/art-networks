@@ -19,7 +19,7 @@ input_patterns = [
     np.array([0, 0, 1]),  # Desen B (Desen A'dan çok farklı)
     np.array([1, 1, 0]),  # Desen C (Desen A'ya benziyor)
     np.array([0, 1, 1]),  # Desen D (Desen B'ye benziyor)
-    np.array([1, 0, 1])   # Desen E (Hem A hem B'den parçalar taşıyor)
+    np.array([1, 0, 1]),  # Desen E (Hem A hem B'den parçalar taşıyor)
 ]
 
 category_assignments = {}
@@ -30,7 +30,9 @@ for i, I in enumerate(input_patterns):
 
     resonance_found = False
     for j_winner in winner_indices:
-        print(f"  -> Aday Kategori: {j_winner} (Aktivasyon: {activations[j_winner]:.2f})")
+        print(
+            f"  -> Aday Kategori: {j_winner} (Aktivasyon: {activations[j_winner]:.2f})"
+        )
 
         prototype_T = T[j_winner]
         match_vector = np.logical_and(prototype_T, I)
@@ -41,7 +43,7 @@ for i, I in enumerate(input_patterns):
         if input_magnitude == 0:
             test_ratio = 1.0
         else:
-             test_ratio = match_degree / input_magnitude
+            test_ratio = match_degree / input_magnitude
 
         print(
             f"    Vigilans Testi: (Eşleşme {match_degree} / Girdi {input_magnitude}) = {test_ratio:.2f}"
@@ -77,4 +79,4 @@ print("\nNihai T Ağırlıkları (Öğrenilen Prototip Kategorileri):")
 print(T)
 
 print("\nNihai B Ağırlıkları (Güncellenmiş Seçim Ağırlıkları):")
-print(B.round(2)) # Daha okunaklı olması için yuvarlandı
+print(B.round(2))  # Daha okunaklı olması için yuvarlandı
